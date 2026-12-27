@@ -12,7 +12,18 @@ async function api(action,body={}){
  if(!r.ok){const err=new Error(j.error||'خطا');err.status=r.status;throw err}
  return j;
 }
-const show=id=>['wait','signup','login','recover','code','panel'].forEach(x=>$('#'+x).hidden=x!==id);
+const show=id=>{['wait','signup','login','recover','code','panel'].forEach(x=>$('#'+x).hidden=x!==id);$('#auth').hidden=id==='panel'};
+/* هر بخش یک صفحهٔ جدا؛ دکمهٔ Back مرورگر هم کار می‌کند */
+let owner=false,group=0;
+function route(){
+ let k=location.hash.slice(2)||'home';if(!$('#page-'+k)||(k==='admins'&&!owner))k='home';
+ $$('.page').forEach(p=>p.hidden=p.id!=='page-'+k);
+ $$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#/'+k));
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+function counts(){for(const k of ['products','models','services'])$(`[data-count=${k}]`).textContent=data[k].length.toLocaleString('fa-IR')}
+function pickGroup(n){group=n;$$('#chips button').forEach((b,i)=>b.classList.toggle('on',i===n));$$('#texts>div').forEach((d,i)=>d.hidden=i!==n)}
 $$('[data-show]').forEach(b=>b.onclick=()=>show(b.dataset.show));
 
 /* ثبت‌نام، ورود، بازیابی */
@@ -33,10 +44,10 @@ async function enter(){
  const r=await api('load');sha=r.sha;
  data=structuredClone({...SHOP,...r.data});data.texts={...data.texts};data.colors={...data.colors};data.servicePrices=[...data.servicePrices||[]];
  $('#account').email.value=r.email;$('#account').username.value=r.username;
- $('#adminsBox').hidden=!r.owner;admins(r.admins);
- show('panel');fill();draw();
+ owner=r.owner;$('#adminsBox').hidden=$('[data-owner]').hidden=!owner;$('#hello').textContent=r.username;admins(r.admins);
+ show('panel');fill();draw();route();
 }
-function touch(){changed=true;$('#save').disabled=false}
+function touch(){changed=true;$('#save').disabled=false;$('#state').textContent='تغییرات هنوز منتشر نشده‌اند';counts()}
 
 /* فیلدهای ساده */
 const preview=p=>files.get(p)?.url||p;
@@ -46,13 +57,15 @@ function fill(){
  $('#logoNow').src=preview(data.logo||'images/logo.webp');
  $('#days').replaceChildren(el('legend',{textContent:'روزهای تعطیل'}),...[[6,'شنبه'],[0,'یکشنبه'],[1,'دوشنبه'],[2,'سه‌شنبه'],[3,'چهارشنبه'],[4,'پنجشنبه'],[5,'جمعه']].map(([n,name])=>
   el('label',{className:'row'},el('input',{type:'checkbox',checked:(data.closedDays||[]).includes(n),onchange(){data.closedDays=(data.closedDays||[]).filter(x=>x!==n).concat(this.checked?n:[]);touch()}}),name)));
- $('#texts').replaceChildren(...TEXT_LIST.map(([title,items])=>el('details',{},el('summary',{textContent:title}),...items.map(([k,label,def])=>
+ $('#chips').replaceChildren(...TEXT_LIST.map(([title],i)=>el('button',{type:'button',textContent:title,onclick:()=>pickGroup(i)})));
+ $('#texts').replaceChildren(...TEXT_LIST.map(([title,items])=>el('div',{className:'card'},el('h3',{textContent:title}),...items.map(([k,label,def])=>
   el('label',{},label,el('textarea',{rows:def.length>40?3:1,value:data.texts[k]??def,oninput(){if(this.value===def)delete data.texts[k];else data.texts[k]=this.value;touch()}}))))));
+ pickGroup(group);
 }
 $('#resetColors').onclick=()=>{data.colors={};fill();touch()};
 
 /* لیست‌ها */
-const field=(obj,k,label)=>el('input',{value:obj[k]??'',placeholder:label,ariaLabel:label,oninput(){obj[k]=this.value;touch()}});
+const field=(obj,k,label)=>el('label',{},label,el('input',{value:obj[k]??'',oninput(){obj[k]=this.value;touch()}}));
 const picker=(label,accept,multiple,done)=>el('label',{},label,el('input',{type:'file',accept,multiple,async onchange(){
  if(!this.files.length)return;say('در حال آماده کردن فایل…',true);
  try{await done([...this.files]);touch();draw();say('آماده شد. برای انتشار «ذخیره و انتشار» رو بزن.')}catch(e){say(e.message)}}}));
@@ -65,6 +78,7 @@ function tools(list,i,extra){
 }
 const thumb=p=>p?el('img',{src:preview(p),alt:''}):el('span',{className:'ph',textContent:'بدون عکس'});
 function draw(){
+ counts();
  $('#products').replaceChildren(...data.products.map((p,i)=>el('div',{className:'item'},thumb(p.images[0]),el('div',{},
   field(p,'name','اسم'),field(p,'about','توضیح'),field(p,'price','قیمت (خالی = در دایرکت)'),
   picker(p.images.length?'عوض کردن عکس‌ها (تا ۴)':'انتخاب عکس (تا ۴)','image/*',true,async f=>{const out=[];for(const x of f.slice(0,4))out.push(await photo(x));p.images=out}),
@@ -72,7 +86,7 @@ function draw(){
  $('#models').replaceChildren(...data.models.map((m,i)=>el('div',{className:'item'},thumb(m.poster),el('div',{},
   field(m,'name','اسم مدل'),picker('عکس یا ویدئوی mp4 (تا ۲۰ مگ)','image/*,video/mp4',false,([f])=>media(m,f)),tools(data.models,i)))));
  $('#services').replaceChildren(...data.services.map((name,i)=>el('div',{className:'item'},el('div',{},
-  el('input',{value:name,placeholder:'اسم خدمت',oninput(){data.services[i]=this.value;touch()}}),
+  el('label',{},'اسم خدمت',el('input',{value:name,oninput(){data.services[i]=this.value;touch()}})),
   field(data.servicePrices,i,'قیمت (خالی = در دایرکت)'),tools(data.services,i,data.servicePrices)))));
 }
 $$('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add;
@@ -124,7 +138,7 @@ $('#save').onclick=async()=>{
   say('در حال ذخیره…',true);
   const map=Object.fromEntries([...files].filter(([p,f])=>f.sha&&used.includes(p)).map(([p,f])=>[p,f.sha]));
   const r=await api('publish',{data,files:map,sha});sha=r.sha;
-  if(JSON.stringify(data)===used){data=r.data;data.texts={...data.texts};data.colors={...data.colors};data.servicePrices=[...data.servicePrices||[]];changed=false;fill();draw()}
+  if(JSON.stringify(data)===used){data=r.data;data.texts={...data.texts};data.colors={...data.colors};data.servicePrices=[...data.servicePrices||[]];changed=false;$('#state').textContent='تغییری ذخیره‌نشده نداری';fill();draw()}
   else $('#save').disabled=false;
   say('ذخیره شد. سایت تا یکی دو دقیقهٔ دیگه به‌روز می‌شه.');
  }catch(e){say(e.message);$('#save').disabled=false}
@@ -140,7 +154,7 @@ function admins(list){
    try{admins((await api('removeAdmin',{id:u.id})).admins);say('حذف شد.')}catch(e){say(e.message)}}})])))));
 }
 $('#addAdmin').onsubmit=async e=>{
- e.preventDefault();const f=e.target,btn=f.querySelector('button');btn.disabled=true;
+ e.preventDefault();const f=e.target,btn=f.querySelector('button:not(.eye)');btn.disabled=true;
  try{const r=await api('addAdmin',Object.fromEntries(new FormData(f)));f.reset();admins(r.admins);
   $('#newCode output').value=r.recovery;$('#newCode').hidden=false;say('ادمین اضافه شد.')}catch(err){say(err.message)}
  btn.disabled=false};
@@ -153,3 +167,15 @@ addEventListener('beforeunload',e=>{if(changed)e.preventDefault()});
   show((await api('status')).hasAccount?'login':'signup');
  }catch(e){$('#wait').textContent=e.message}
 })();
+
+/* دکمهٔ چشم: دیدن یا پنهان کردن رمز و کد */
+$$('input[type=password],input[name=code]').forEach(input=>{
+ const eye=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${p?'<path d="M4 4l16 16"/>':''}</svg>`;
+ const btn=el('button',{type:'button',className:'eye'}),wrap=el('span',{className:'secret'});
+ const set=visible=>{input.type=visible?'text':'password';btn.innerHTML=eye(visible);btn.ariaLabel=visible?'پنهان کردن':'نمایش';btn.ariaPressed=visible};
+ input.autocapitalize='off';input.spellcheck=false;input.dir='ltr';
+ input.before(wrap);wrap.append(input,btn);set(false);
+ btn.onclick=()=>set(input.type==='password');
+ input.form.addEventListener('reset',()=>set(false));
+ input.form.addEventListener('submit',()=>set(false));
+});

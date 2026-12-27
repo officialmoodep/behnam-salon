@@ -5,15 +5,16 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>مدیریت سایت</title>
 <link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<main>
-<h1>مدیریت سایت</h1>
+<div id="auth"><div class="box">
+<img src="images/logo-sm.webp" alt="" width="88" height="88"><h1>مدیریت سایت</h1>
 <p id="wait">در حال اتصال…</p>
-
 <form id="signup" data-action="signup" hidden>
- <h2>ثبت‌نام مدیر</h2>
+ <h2>ثبت‌نام مدیر</h2><p class="hint">فقط بار اول لازم است.</p>
  <label>جیمیل<input name="email" type="email" dir="ltr" required autocomplete="email"></label>
  <label>نام کاربری<input name="username" required autocomplete="username"></label>
  <label>رمز عبور (حداقل ۸ حرف)<input name="password" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></label>
@@ -23,7 +24,7 @@
 </form>
 
 <form id="login" data-action="login" hidden>
- <h2>ورود</h2>
+ <h2>خوش برگشتی</h2><p class="hint">برای مدیریت سایت وارد شو.</p>
  <label>نام کاربری یا جیمیل<input name="id" required autocomplete="username"></label>
  <label>رمز عبور<input name="password" type="password" dir="ltr" required autocomplete="current-password"></label>
  <button class="main">ورود</button>
@@ -49,16 +50,17 @@
  <button type="button" id="gotIt" class="main">نگهش داشتم، ادامه</button>
 </section>
 
+</div></div>
 <div id="panel" hidden>
- <details open><summary>محصولات</summary><div id="products"></div><button type="button" data-add="products">+ محصول جدید</button></details>
- <details><summary>مدل‌های مو</summary><div id="models"></div><button type="button" data-add="models">+ مدل جدید</button></details>
- <details><summary>خدمات و قیمت‌ها</summary><div id="services"></div><button type="button" data-add="services">+ خدمت جدید</button></details>
- <details><summary>اسم، لوگو و رنگ‌ها</summary>
+<aside><a href="#/home" class="logo">مدیریت سایت</a><nav id="nav"><a href="#/home"><i>🏠</i>داشبورد</a><a href="#/products"><i>🛍️</i>محصولات</a><a href="#/models"><i>💈</i>مدل‌های مو</a><a href="#/services"><i>✂️</i>خدمات و قیمت‌ها</a><a href="#/brand"><i>🎨</i>اسم، لوگو و رنگ</a><a href="#/contact"><i>📍</i>تماس و ساعت کاری</a><a href="#/text"><i>📝</i>متن‌های سایت</a><a href="#/account"><i>👤</i>حساب من</a><a href="#/admins" id="adminsBox" hidden><i>🔑</i>ادمین‌ها</a></nav>
+<a href="index.html" target="_blank" rel="noopener" class="side">دیدن سایت ↗</a><button type="button" id="logout" class="side">خروج</button></aside>
+<div class="content">
+<section class="page" id="page-home"><header><h2>سلام <span id="hello"></span> 👋</h2><p class="hint">کدام بخش را می‌خواهی تغییر بدهی؟</p></header><div class="tiles"><a href="#/products"><i>🛍️</i><b>محصولات</b><span>افزودن، حذف، عکس و قیمت</span><em data-count="products"></em></a><a href="#/models"><i>💈</i><b>مدل‌های مو</b><span>عکس و ویدئوی مدل‌ها</span><em data-count="models"></em></a><a href="#/services"><i>✂️</i><b>خدمات و قیمت‌ها</b><span>اصلاح، ریش، گریم و…</span><em data-count="services"></em></a><a href="#/brand"><i>🎨</i><b>اسم، لوگو و رنگ</b><span>ظاهر کلی سایت</span><em data-count="brand"></em></a><a href="#/contact"><i>📍</i><b>تماس و ساعت کاری</b><span>شماره، آدرس، اینستاگرام</span><em data-count="contact"></em></a><a href="#/text"><i>📝</i><b>متن‌های سایت</b><span>همهٔ نوشته‌ها</span><em data-count="text"></em></a><a href="#/account"><i>👤</i><b>حساب من</b><span>جیمیل، نام کاربری، رمز</span><em data-count="account"></em></a><a href="#/admins" data-owner hidden><i>🔑</i><b>ادمین‌ها</b><span>ساخت و حذف مدیر</span><em data-count="admins"></em></a></div></section>
+<section class="page" id="page-products" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>🛍️ محصولات</h2></header><div id="products" class="grid"></div><button type="button" data-add="products" class="add">+ محصول جدید</button></section><section class="page" id="page-models" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>💈 مدل‌های مو</h2></header><div id="models" class="grid"></div><button type="button" data-add="models" class="add">+ مدل جدید</button></section><section class="page" id="page-services" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>✂️ خدمات و قیمت‌ها</h2></header><div id="services" class="grid"></div><button type="button" data-add="services" class="add">+ خدمت جدید</button></section><section class="page" id="page-brand" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>🎨 اسم، لوگو و رنگ</h2></header><div class="card">
   <label>اسم سایت<input data-k="name"></label>
   <label>لوگو (عکس مربع بهتره)<input id="logo" type="file" accept="image/*"></label><img id="logoNow" alt="لوگوی فعلی">
   <div class="three"><label>رنگ زمینه<input type="color" data-color="bg" data-def="#0a0908"></label><label>رنگ متن<input type="color" data-color="text" data-def="#f2ead6"></label><label>رنگ طلایی<input type="color" data-color="accent" data-def="#d4af63"></label></div>
-  <button type="button" id="resetColors">برگشت به رنگ‌های اصلی</button></details>
- <details><summary>تماس، آدرس و ساعت کاری</summary>
+  <button type="button" id="resetColors">برگشت به رنگ‌های اصلی</button></div></section><section class="page" id="page-contact" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>📍 تماس و ساعت کاری</h2></header><div class="card">
   <label>شمارهٔ تماس<input data-k="phone" dir="ltr" inputmode="tel"></label>
   <label>آیدی اینستاگرام<input data-k="instagram" dir="ltr"></label>
   <label>آدرس<input data-k="address"></label>
@@ -66,27 +68,22 @@
   <label>مختصات نقشه (عرض,طول)<input data-k="location" dir="ltr"></label>
   <label>ساعت کاری (متن)<input data-k="hours"></label>
   <div class="two"><label>ساعت باز شدن<input data-k="open" type="number" min="0" max="23"></label><label>ساعت بسته شدن<input data-k="close" type="number" min="1" max="24"></label></div>
-  <fieldset id="days"><legend>روزهای تعطیل</legend></fieldset></details>
- <details><summary>متن‌های سایت</summary><p>{name} یعنی اسم سایت. کلمهٔ بین دو *ستاره* طلایی می‌شه.</p><div id="texts"></div></details>
- <details><summary>حساب کاربری</summary><form id="account">
+  <fieldset id="days"><legend>روزهای تعطیل</legend></fieldset></div></section><section class="page" id="page-text" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>📝 متن‌های سایت</h2></header><p class="hint">{name} یعنی اسم سایت. کلمهٔ بین دو *ستاره* طلایی می‌شود. اول بخش را انتخاب کن.</p><div id="chips" class="chips"></div><div id="texts"></div></section><section class="page" id="page-account" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>👤 حساب من</h2></header><div class="card"><form id="account">
   <label>جیمیل<input name="email" type="email" dir="ltr" required></label>
   <label>نام کاربری<input name="username" required></label>
   <label>رمز فعلی<input name="current" type="password" dir="ltr" required autocomplete="current-password"></label>
   <label>رمز جدید (اگه نمی‌خوای عوض شه خالی بذار)<input name="password" type="password" dir="ltr" minlength="8" autocomplete="new-password"></label>
   <label>تکرار رمز جدید<input name="repeat" type="password" dir="ltr" autocomplete="new-password"></label>
-  <button>ذخیرهٔ حساب</button></form></details>
- <details id="adminsBox" hidden><summary>ادمین‌ها</summary><div id="admins"></div>
+  <button>ذخیرهٔ حساب</button></form></div></section><section class="page" id="page-admins" hidden><header><a href="#/home" class="back">→ داشبورد</a><h2>🔑 ادمین‌ها</h2></header><div class="card"><div id="admins"></div>
   <form id="addAdmin"><h2>ادمین جدید</h2>
   <label>جیمیل<input name="email" type="email" dir="ltr" required autocomplete="off"></label>
   <label>نام کاربری<input name="username" required autocomplete="off"></label>
   <label>رمز عبور (حداقل ۸ حرف)<input name="password" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></label>
   <button>ساخت حساب</button></form>
-  <p id="newCode" hidden>کد بازیابی این ادمین (فقط همین یک بار نشون داده می‌شه؛ بهش بده):<output dir="ltr"></output></p></details>
- <button type="button" id="logout" class="quiet">خروج</button>
- <div class="bar"><button type="button" id="save" class="main" disabled>ذخیره و انتشار</button></div>
-</div>
+  <p id="newCode" hidden>کد بازیابی این ادمین (فقط همین یک بار نشون داده می‌شه؛ بهش بده):<output dir="ltr"></output></p></div></section>
+<div class="bar"><span id="state">تغییری ذخیره‌نشده نداری</span><button type="button" id="save" class="main" disabled>ذخیره و انتشار</button></div>
+</div></div>
 <p id="msg" role="status" hidden></p>
-</main>
 <script src="config.js"></script>
 <script src="texts.js"></script>
 <script src="admin.js"></script>
