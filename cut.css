@@ -1,0 +1,20 @@
+/* انتقال بین صفحه‌ها */
+@view-transition{navigation:auto}
+#cut{position:fixed;inset:0;z-index:99;pointer-events:auto;direction:ltr}
+#cut{perspective:700px}
+#cut .fly{position:absolute;top:calc(50% - 57px);left:-190px;width:185px;height:114px;transform-style:preserve-3d;animation:travel .6s cubic-bezier(.4,.1,.6,.9) forwards}
+#cut .spin{position:absolute;inset:0;transform-style:preserve-3d;animation:roll .6s ease-in-out forwards}
+#cut svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(var(--z))}
+#cut .side{filter:brightness(.45)}
+#cut .shade{filter:brightness(0) blur(7px);opacity:.45;transform:translate3d(8px,28px,var(--z))}
+@keyframes roll{0%{transform:rotateX(55deg) rotateY(-35deg)}50%{transform:rotateX(20deg) rotateY(5deg) scale(1.2)}100%{transform:rotateX(45deg) rotateY(35deg)}}
+#cut i{position:absolute;top:50%;left:0;height:3px;width:0;background:#f6e2a6;box-shadow:0 0 12px var(--brass);animation:line .6s linear forwards}
+#cut .a{transform-origin:60px 40px;animation:snip .1s ease-in infinite alternate}
+@keyframes travel{to{left:100%}}
+@keyframes line{to{width:100%}}
+@keyframes snip{from{transform:rotate(-20deg)}to{transform:rotate(0)}}
+::view-transition-old(root){z-index:2;mix-blend-mode:normal;animation:apart .7s ease-in forwards}
+::view-transition-new(root){mix-blend-mode:normal;animation:rise .7s ease-out}
+@keyframes rise{from{transform:perspective(900px) translateZ(-160px) rotateX(8deg);filter:brightness(.4)}to{transform:none;filter:none}}
+@keyframes apart{from{clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 50%,100% 50%,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

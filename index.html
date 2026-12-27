@@ -2,68 +2,64 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Behnad Studio</title>
-<meta name="description" content="آرایشگاه Behnad Studio: خدمات، محصولات، آدرس و شمارهٔ تماس.">
-<meta name="claude:search" content="سایت آرایشگاه Behnad Studio با تم مشکی و طلایی. ویدئوی مدل‌ها پخش می‌شود و قطعات ابزار با اسکرول باز می‌شوند؛ خدمات، محصولات، شمارهٔ تماس و آدرس دارد.">
+<title>Behnam Salon</title>
+<meta name="description" content="آرایشگاه Behnam Salon: خدمات، محصولات، آدرس و شمارهٔ تماس.">
+<meta name="claude:search" content="سایت آرایشگاه Behnam Salon با تم مشکی و طلایی. ویدئوی مدل‌ها پخش می‌شود و قطعات ابزار با اسکرول باز می‌شوند؛ خدمات، محصولات، شمارهٔ تماس و آدرس دارد.">
 <meta name="theme-color" content="#0a0908">
 <link rel="icon" href="images/icon.png">
+<script>/* تا آماده شدن افکت، صفحهٔ جدید دیده نمی‌شود */
+(()=>{try{const k=['hair','wet','clip'].find(k=>sessionStorage.getItem(k));if(!k||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const shot=sessionStorage.getItem('shot');sessionStorage.removeItem('shot');
+const s=document.createElement('style');s.id='hold';s.textContent=`html::before{content:"";position:fixed;inset:0;z-index:98;background:${{hair:'#0c0807',wet:'#8fa9b6',clip:'#100b09'}[k]} ${shot?`url(${shot})`:''} center/100% 100%}`;
+document.head.appendChild(s);setTimeout(()=>s.remove(),4000);
+addEventListener('pagereveal',e=>e.viewTransition&&e.viewTransition.skipTransition(),{once:true})}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@700;900&family=Lalezar&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@900&family=Lalezar&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cut.css">
 </head>
 <body>
 <div id="bar"></div>
-<nav dir="ltr"><a class="brand" href="#home"><img src="images/logo.webp" alt="Behnad Studio" width="44" height="44"><b class="shop" dir="ltr"></b></a>
-<div class="links"><a href="#models">Models</a><a href="#about">About</a><a href="#services-sec">Services</a><a href="#kit">Gallery</a><a href="#products">Products</a><a href="#contact">Contact</a></div>
-<a class="btn small" href="#contact">Call Now →</a></nav>
-
+<nav dir="ltr"><a class="brand" href="index.html"><img src="images/logo-sm.webp" alt="Behnam Salon" width="44" height="44"><b class="shop" dir="ltr"></b></a>
+<div class="links"><a href="index.html" data-t="navHome">Home</a><a href="models.html" data-t="navModels">Models</a><a href="shop.html" data-t="navShop">Shop</a><a href="index.html#contact" data-t="navContact">Contact</a></div>
+<a class="btn small" href="index.html#contact" data-t="callNow">Call Now</a></nav>
 <header id="home">
  <div class="poles-row">
   <div class="pole" aria-hidden="true"><i class="ball"></i><i class="cap top"></i><canvas></canvas><i class="cap bot"></i><i class="tip"></i></div>
-  <div class="emblem"><img src="images/logo.webp" alt="Behnad Studio" width="640" height="640"></div>
+  <div class="emblem"><img src="images/logo.webp" alt="Behnam Salon" width="640" height="640"></div>
   <div class="pole" aria-hidden="true"><i class="ball"></i><i class="cap top"></i><canvas></canvas><i class="cap bot"></i><i class="tip"></i></div>
  </div>
  <p class="neon" id="openSign" role="status"></p>
- <h1 class="en" dir="ltr">Real Cuts by Real <em>Professionals</em></h1>
- <p class="lead">اصلاح مو، فرم ریش و گریم داماد در Behnad Studio.</p>
- <div class="acts"><a class="btn" href="#contact">Book Appointment</a><a class="btn ghost" href="#models">دیدن مدل‌ها</a></div>
+ <h1 class="en" dir="ltr" data-t="heroTitle">Real Cuts by Real <em>Professionals</em></h1>
+ <p class="lead" data-t="heroLead">اصلاح مو، فرم ریش و گریم داماد در Behnam Salon.</p>
+ <div class="acts"><a class="btn" href="#contact" data-t="book">Book Appointment</a><a class="btn ghost" href="models.html" data-t="seeModels">دیدن مدل‌ها</a></div>
 </header>
 
 <div class="tape" aria-hidden="true"><div id="tape"></div></div>
 
-<section id="models"><h2 class="en" dir="ltr">Our <em>Models</em></h2><p class="sub">گالری مدل‌ها</p>
-<div class="player"><video id="video" muted loop playsinline controls preload="metadata"></video></div>
-<p class="vname" id="vname"></p>
-<a class="btn" id="want">همین مدل رو می‌خوام</a>
-<div class="gallery" id="gallery"></div>
-<h3 class="bah">قبل و بعد</h3>
-<p class="note">دستت رو روی عکس بکش.</p>
-<div class="ba" id="ba"><img id="baBefore" alt="قبل از اصلاح"><img id="baAfter" class="after" alt="بعد از اصلاح"><span class="tag l">بعد</span><span class="tag r">قبل</span><i class="line" aria-hidden="true"></i><input type="range" id="baRange" min="0" max="100" value="50" aria-label="مقایسهٔ قبل و بعد"></div>
-<p class="note" id="baNote"></p></section>
+<section class="teaser"><h2 class="en" dir="ltr" data-t="modelsTitle">Our <em>Models</em></h2><p class="sub" data-t="modelsSub">نمونه مدل‌ها</p><div class="gallery" id="homeModels"></div><a class="btn" href="models.html" data-t="moreModels">دیدن مدل‌های بیشتر</a></section>
+<section class="teaser"><h2 class="en" dir="ltr" data-t="productsTitle">Our <em>Products</em></h2><p class="sub" data-t="productsSub">محصولات</p><div class="samples" id="samples"></div><a class="btn" href="shop.html" data-t="moreProducts">دیدن محصولات بیشتر</a></section>
+<section id="about"><img src="images/logo.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><div><h2 class="en" dir="ltr" data-t="aboutTitle">Our <em>Story</em></h2><p class="sub" data-t="aboutSub">دربارهٔ ما</p><p data-t="aboutText">در <bdi>Behnam Salon</bdi> از اصلاح مو و فرم ریش تا گریم داماد انجام می‌شه. ابزار قبل از هر مشتری ضدعفونی می‌شه و نوبت‌ها تلفنی داده می‌شه.</p><a class="btn" href="#contact" data-t="book">Book Appointment</a></div></section>
 
-<section id="about"><img src="images/logo.webp" alt="" width="640" height="640"><div><h2 class="en" dir="ltr">Our <em>Story</em></h2><p class="sub">دربارهٔ ما</p><p>در <bdi>Behnad Studio</bdi> از اصلاح مو و فرم ریش تا گریم داماد انجام می‌شه. ابزار قبل از هر مشتری ضدعفونی می‌شه و نوبت‌ها تلفنی داده می‌شه.</p><a class="btn" href="#contact">Book Appointment</a></div></section>
+<section id="services-sec"><h2 class="en" dir="ltr" data-t="servicesTitle">Our <em>Services</em></h2><p class="sub" data-t="servicesSub">خدمات</p><ul class="menu" id="services"></ul><p class="note" data-t="servicesNote">برای گرفتن نوبت تماس بگیر.</p></section>
 
-<section id="kit" class="scene"><div class="pin">
- <h2 id="kitTitle" class="en" dir="ltr">Our Tools</h2><p class="sub">ابزار کار ما</p>
- <div class="rig"><canvas id="reel" width="640" height="360" role="img" aria-label="ماشین اصلاح، قیچی، تیغ، شونه و فرچه که قطعه‌قطعه باز می‌شوند"></canvas></div>
- <ul class="labels" id="labels"></ul>
- <p id="kitText" class="kitText">اسکرول کن تا ابزارها از هم باز بشن.</p>
-</div></section>
-
-<section id="services-sec"><h2 class="en" dir="ltr">Our <em>Services</em></h2><p class="sub">خدمات</p><ul class="menu" id="services"></ul><p class="note">برای گرفتن نوبت تماس بگیر.</p></section>
-
-<section id="products"><h2 class="en" dir="ltr">Our <em>Products</em></h2><p class="sub">محصولات</p>
-<div class="grid" id="grid" tabindex="0" aria-label="محصولات، ورق بزنید"></div>
-<div class="nav2"><button type="button" id="prev" aria-label="قبلی">→</button><div class="dots" id="dots"></div><button type="button" id="next" aria-label="بعدی">←</button></div></section>
-
-<section id="contact"><h2 class="en" dir="ltr">Book <em>Appointment</em></h2><p class="sub">گرفتن نوبت</p><p>نوبت‌ها فقط تلفنی داده می‌شه.</p>
+<section id="contact"><h2 class="en" dir="ltr" data-t="contactTitle">Book <em>Appointment</em></h2><p class="sub" data-t="contactSub">گرفتن نوبت</p><p data-t="contactText">نوبت‌ها فقط تلفنی داده می‌شه.</p>
 <p class="phone" id="phoneText" dir="ltr"></p>
-<div class="ways"><a class="btn" id="call">تماس بگیر</a><button type="button" class="btn ghost" id="copy">کپی شماره</button><a class="btn ghost" id="ig" target="_blank" rel="noopener">پیج اینستاگرام</a></div></section>
+<div class="ways"><a class="btn" id="call" data-t="call">تماس بگیر</a><button type="button" class="btn ghost" id="copy" data-t="copy">کپی شماره</button><a class="btn ghost" id="ig" target="_blank" rel="noopener" data-t="ig">پیج اینستاگرام</a></div></section>
 
-<section id="map"><h2 class="en" dir="ltr">Find <em>Us</em></h2><p class="sub">آدرس مغازه</p><p id="addr"></p><p id="hours" class="note"></p><div class="mapbox" id="mapbox"></div><a class="btn" id="route" target="_blank" rel="noopener">مسیریابی با گوگل مپ</a></section>
-<footer><img src="images/logo.webp" alt="" width="96" height="96"><div class="shop" dir="ltr"></div></footer>
-<div class="dock" id="dock"><a class="btn" id="call2">تماس برای نوبت</a></div>
+<section id="map"><h2 class="en" dir="ltr" data-t="mapTitle">Find <em>Us</em></h2><p class="sub" data-t="mapSub">آدرس مغازه</p><p id="addr"></p><p id="hours" class="note"></p><div class="mapbox" id="mapbox"></div><a class="btn" id="route" target="_blank" rel="noopener" data-t="route">مسیریابی با گوگل مپ</a></section>
+<footer><img src="images/logo-sm.webp" alt="" width="96" height="96" loading="lazy"><div class="shop" dir="ltr"></div></footer>
+<div class="dock" id="dock"><a class="btn" id="call2" data-t="dock">تماس برای نوبت</a></div>
 <div id="toast" role="status" hidden></div>
 <script src="config.js"></script>
+<script src="data.js"></script>
+<script src="texts.js"></script>
+<script src="sound.js"></script>
 <script src="script.js"></script>
+<script src="brush3d.js"></script>
+<script src="hair.js"></script>
+<script src="spray.js"></script>
+<script src="sweep.js"></script>
+<script src="cut.js"></script>
 </body></html>

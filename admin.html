@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>مدیریت سایت</title>
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+<h1>مدیریت سایت</h1>
+<p id="wait">در حال اتصال…</p>
+
+<form id="signup" data-action="signup" hidden>
+ <h2>ثبت‌نام مدیر</h2>
+ <label>جیمیل<input name="email" type="email" dir="ltr" required autocomplete="email"></label>
+ <label>نام کاربری<input name="username" required autocomplete="username"></label>
+ <label>رمز عبور (حداقل ۸ حرف)<input name="password" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></label>
+ <label>تکرار رمز عبور<input name="repeat" type="password" dir="ltr" required autocomplete="new-password"></label>
+ <label>کد فعال‌سازی (همان ADMIN_SECRET)<input name="code" type="password" dir="ltr" required autocomplete="off"></label>
+ <button class="main">ثبت‌نام</button>
+</form>
+
+<form id="login" data-action="login" hidden>
+ <h2>ورود</h2>
+ <label>نام کاربری یا جیمیل<input name="id" required autocomplete="username"></label>
+ <label>رمز عبور<input name="password" type="password" dir="ltr" required autocomplete="current-password"></label>
+ <button class="main">ورود</button>
+ <button type="button" class="link" data-show="recover">رمز یا نام کاربری رو فراموش کردم</button>
+</form>
+
+<form id="recover" data-action="recover" hidden>
+ <h2>بازیابی حساب</h2>
+ <label>جیمیل<input name="email" type="email" dir="ltr" required></label>
+ <label>کد بازیابی (یا کد فعال‌سازی)<input name="code" dir="ltr" required autocomplete="off"></label>
+ <label>رمز عبور جدید<input name="password" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></label>
+ <label>تکرار رمز جدید<input name="repeat" type="password" dir="ltr" required autocomplete="new-password"></label>
+ <button class="main">ثبت رمز جدید</button>
+ <button type="button" class="link" data-show="login">برگشت به ورود</button>
+</form>
+
+<section id="code" hidden>
+ <h2>کد بازیابی تو</h2>
+ <p id="who"></p>
+ <p>این کد فقط همین یک بار نشون داده می‌شه. یه جای امن نگهش دار؛ اگه رمز یا نام کاربری یادت رفت لازم می‌شه.</p>
+ <output id="recovery" dir="ltr"></output>
+ <button type="button" id="copyCode">کپی کد</button>
+ <button type="button" id="gotIt" class="main">نگهش داشتم، ادامه</button>
+</section>
+
+<div id="panel" hidden>
+ <details open><summary>محصولات</summary><div id="products"></div><button type="button" data-add="products">+ محصول جدید</button></details>
+ <details><summary>مدل‌های مو</summary><div id="models"></div><button type="button" data-add="models">+ مدل جدید</button></details>
+ <details><summary>خدمات و قیمت‌ها</summary><div id="services"></div><button type="button" data-add="services">+ خدمت جدید</button></details>
+ <details><summary>اسم، لوگو و رنگ‌ها</summary>
+  <label>اسم سایت<input data-k="name"></label>
+  <label>لوگو (عکس مربع بهتره)<input id="logo" type="file" accept="image/*"></label><img id="logoNow" alt="لوگوی فعلی">
+  <div class="three"><label>رنگ زمینه<input type="color" data-color="bg" data-def="#0a0908"></label><label>رنگ متن<input type="color" data-color="text" data-def="#f2ead6"></label><label>رنگ طلایی<input type="color" data-color="accent" data-def="#d4af63"></label></div>
+  <button type="button" id="resetColors">برگشت به رنگ‌های اصلی</button></details>
+ <details><summary>تماس، آدرس و ساعت کاری</summary>
+  <label>شمارهٔ تماس<input data-k="phone" dir="ltr" inputmode="tel"></label>
+  <label>آیدی اینستاگرام<input data-k="instagram" dir="ltr"></label>
+  <label>آدرس<input data-k="address"></label>
+  <label>لینک مسیریابی<input data-k="mapLink" dir="ltr"></label>
+  <label>مختصات نقشه (عرض,طول)<input data-k="location" dir="ltr"></label>
+  <label>ساعت کاری (متن)<input data-k="hours"></label>
+  <div class="two"><label>ساعت باز شدن<input data-k="open" type="number" min="0" max="23"></label><label>ساعت بسته شدن<input data-k="close" type="number" min="1" max="24"></label></div>
+  <fieldset id="days"><legend>روزهای تعطیل</legend></fieldset></details>
+ <details><summary>متن‌های سایت</summary><p>{name} یعنی اسم سایت. کلمهٔ بین دو *ستاره* طلایی می‌شه.</p><div id="texts"></div></details>
+ <details><summary>حساب کاربری</summary><form id="account">
+  <label>جیمیل<input name="email" type="email" dir="ltr" required></label>
+  <label>نام کاربری<input name="username" required></label>
+  <label>رمز فعلی<input name="current" type="password" dir="ltr" required autocomplete="current-password"></label>
+  <label>رمز جدید (اگه نمی‌خوای عوض شه خالی بذار)<input name="password" type="password" dir="ltr" minlength="8" autocomplete="new-password"></label>
+  <label>تکرار رمز جدید<input name="repeat" type="password" dir="ltr" autocomplete="new-password"></label>
+  <button>ذخیرهٔ حساب</button></form></details>
+ <details id="adminsBox" hidden><summary>ادمین‌ها</summary><div id="admins"></div>
+  <form id="addAdmin"><h2>ادمین جدید</h2>
+  <label>جیمیل<input name="email" type="email" dir="ltr" required autocomplete="off"></label>
+  <label>نام کاربری<input name="username" required autocomplete="off"></label>
+  <label>رمز عبور (حداقل ۸ حرف)<input name="password" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></label>
+  <button>ساخت حساب</button></form>
+  <p id="newCode" hidden>کد بازیابی این ادمین (فقط همین یک بار نشون داده می‌شه؛ بهش بده):<output dir="ltr"></output></p></details>
+ <button type="button" id="logout" class="quiet">خروج</button>
+ <div class="bar"><button type="button" id="save" class="main" disabled>ذخیره و انتشار</button></div>
+</div>
+<p id="msg" role="status" hidden></p>
+</main>
+<script src="config.js"></script>
+<script src="texts.js"></script>
+<script src="admin.js"></script>
+</body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Models | Behnam Salon</title>
+<meta name="description" content="گالری مدل‌های مو و ریش Behnam Salon.">
+<meta name="claude:search" content="گالری مدل‌های مو و ریش Behnam Salon.">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="images/icon.png">
+<script>/* تا آماده شدن افکت، صفحهٔ جدید دیده نمی‌شود */
+(()=>{try{const k=['hair','wet','clip'].find(k=>sessionStorage.getItem(k));if(!k||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const shot=sessionStorage.getItem('shot');sessionStorage.removeItem('shot');
+const s=document.createElement('style');s.id='hold';s.textContent=`html::before{content:"";position:fixed;inset:0;z-index:98;background:${{hair:'#0c0807',wet:'#8fa9b6',clip:'#100b09'}[k]} ${shot?`url(${shot})`:''} center/100% 100%}`;
+document.head.appendChild(s);setTimeout(()=>s.remove(),4000);
+addEventListener('pagereveal',e=>e.viewTransition&&e.viewTransition.skipTransition(),{once:true})}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Playfair+Display:wght@900&family=Lalezar&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cut.css">
+</head>
+<body>
+<div id="bar"></div>
+<nav dir="ltr"><a class="brand" href="index.html"><img src="images/logo-sm.webp" alt="Behnam Salon" width="44" height="44"><b class="shop" dir="ltr"></b></a>
+<div class="links"><a href="index.html" data-t="navHome">Home</a><a href="models.html" data-t="navModels">Models</a><a href="shop.html" data-t="navShop">Shop</a><a href="index.html#contact" data-t="navContact">Contact</a></div>
+<a class="btn small" href="index.html#contact" data-t="callNow">Call Now</a></nav>
+<section id="models"><h2 class="en" dir="ltr" data-t="modelsTitle">Our <em>Models</em></h2><p class="sub" data-t="gallerySub">گالری مدل‌ها</p>
+<div id="depth" data-depth="images/model-depth.png" hidden><img src="images/model-crop.webp" alt="نمونهٔ مدل مو"><canvas aria-hidden="true"></canvas></div>
+<div class="player"><video id="video" muted loop playsinline controls preload="metadata"></video></div>
+<p class="vname" id="vname"></p>
+<a class="btn" id="want" data-t="want">همین مدل رو می‌خوام</a>
+<div class="gallery" id="gallery"></div>
+<a class="btn ghost back" href="index.html" data-t="back">بازگشت به صفحهٔ اصلی</a>
+</section>
+<footer><img src="images/logo-sm.webp" alt="" width="96" height="96" loading="lazy"><div class="shop" dir="ltr"></div></footer>
+<div class="dock" id="dock"><a class="btn" id="call2" data-t="dock">تماس برای نوبت</a></div>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="texts.js"></script>
+<script src="sound.js"></script>
+<script src="depth.js"></script>
+<script src="script.js"></script>
+<script src="brush3d.js"></script>
+<script src="hair.js"></script>
+<script src="spray.js"></script>
+<script src="sweep.js"></script>
+<script src="cut.js"></script>
+</body></html>
